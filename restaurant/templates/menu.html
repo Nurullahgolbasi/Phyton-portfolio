@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Menü — Sofra{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <span class="section-label">SOFRA</span>
+  <h1>Menümüz</h1>
+  <p>Geleneksel tariflerle hazırlanan özgün lezzetlerimiz</p>
+</section>
+
+<section class="menu-section">
+  <div class="menu-tabs">
+    <button class="tab-btn active" onclick="filterMenu('all')">Tümü</button>
+    <button class="tab-btn" onclick="filterMenu('baslangiclar')">Başlangıçlar</button>
+    <button class="tab-btn" onclick="filterMenu('ana_yemekler')">Ana Yemekler</button>
+    <button class="tab-btn" onclick="filterMenu('tatlilar')">Tatlılar</button>
+    <button class="tab-btn" onclick="filterMenu('icecekler')">İçecekler</button>
+  </div>
+
+  {% for kategori, yemekler in menu.items() %}
+  <div class="menu-category" data-cat="{{ kategori }}">
+    <h2 class="cat-title">
+      {% if kategori == 'baslangiclar' %}Başlangıçlar
+      {% elif kategori == 'ana_yemekler' %}Ana Yemekler
+      {% elif kategori == 'tatlilar' %}Tatlılar
+      {% elif kategori == 'icecekler' %}İçecekler
+      {% endif %}
+    </h2>
+    <div class="menu-grid">
+      {% for yemek in yemekler %}
+      <div class="menu-item">
+        <div class="menu-item-emoji">{{ yemek.emoji }}</div>
+        <div class="menu-item-info">
+          <h3>{{ yemek.ad }}</h3>
+          <p>{{ yemek.aciklama }}</p>
+        </div>
+        <div class="menu-item-price">{{ yemek.fiyat }} ₺</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script>
+function filterMenu(cat) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  document.querySelectorAll('.menu-category').forEach(el => {
+    el.style.display = (cat === 'all' || el.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+</script>
+{% endblock %}

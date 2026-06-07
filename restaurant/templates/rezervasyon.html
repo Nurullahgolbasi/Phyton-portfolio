@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}Rezervasyon — Sofra{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <span class="section-label">SOFRA</span>
+  <h1>Rezervasyon</h1>
+  <p>Masanızı ayırtın, biz gerisini halledelim</p>
+</section>
+
+<section class="rezervasyon-section">
+  <div class="rezervasyon-info">
+    <h2>Bize Ulaşın</h2>
+    <div class="info-item">
+      <span class="info-icon">📍</span>
+      <div>
+        <strong>Adres</strong>
+        <p>Bağdat Caddesi No:142<br/>Kadıköy, İstanbul</p>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">📞</span>
+      <div>
+        <strong>Telefon</strong>
+        <p>(0216) 345 67 89</p>
+      </div>
+    </div>
+    <div class="info-item">
+      <span class="info-icon">🕐</span>
+      <div>
+        <strong>Çalışma Saatleri</strong>
+        <p>Pzt–Cum: 12:00 – 23:00<br/>Cmt–Paz: 11:00 – 00:00</p>
+      </div>
+    </div>
+    <div class="info-note">
+      <p>Telefonla da rezervasyon yapabilirsiniz. 10+ kişilik gruplar için lütfen önceden arayın.</p>
+    </div>
+  </div>
+
+  <div class="rezervasyon-form-wrap">
+    <form class="rezervasyon-form" id="rezForm" onsubmit="rezervasyonYap(event)">
+      <h2>Masa Rezervasyonu</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="ad_soyad">Ad Soyad *</label>
+          <input type="text" id="ad_soyad" name="ad_soyad" placeholder="Adınız Soyadınız" required />
+        </div>
+        <div class="form-group">
+          <label for="telefon">Telefon *</label>
+          <input type="tel" id="telefon" name="telefon" placeholder="05XX XXX XX XX" required />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="tarih">Tarih *</label>
+          <input type="date" id="tarih" name="tarih" required />
+        </div>
+        <div class="form-group">
+          <label for="saat">Saat *</label>
+          <select id="saat" name="saat" required>
+            <option value="">Saat seçin</option>
+            <option>12:00</option><option>12:30</option>
+            <option>13:00</option><option>13:30</option>
+            <option>14:00</option><option>19:00</option>
+            <option>19:30</option><option>20:00</option>
+            <option>20:30</option><option>21:00</option>
+            <option>21:30</option><option>22:00</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="kisi_sayisi">Kişi Sayısı *</label>
+        <select id="kisi_sayisi" name="kisi_sayisi" required>
+          <option value="">Seçin</option>
+          <option>1</option><option>2</option><option>3</option>
+          <option>4</option><option>5</option><option>6</option>
+          <option>7</option><option>8</option><option>9</option><option>10+</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="notlar">Özel İstekler</label>
+        <textarea id="notlar" name="notlar" rows="3" placeholder="Doğum günü, alerji bilgisi vb."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full">Rezervasyon Yap</button>
+    </form>
+
+    <div class="success-msg" id="successMsg" style="display:none">
+      <div class="success-icon">✓</div>
+      <h3>Rezervasyonunuz Alındı!</h3>
+      <p id="successText"></p>
+      <p>Onay için en kısa sürede sizi arayacağız.</p>
+      <button class="btn btn-outline" onclick="yeniRezarvasyon()">Yeni Rezervasyon</button>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+{% block scripts %}
+<script>
+document.getElementById('tarih').min = new Date().toISOString().split('T')[0];
+
+async function rezervasyonYap(e) {
+  e.preventDefault();
+  const form = e.target;
+  const data = {
+    ad_soyad: form.ad_soyad.value,
+    telefon: form.telefon.value,
+    tarih: form.tarih.value,
+    saat: form.saat.value,
+    kisi_sayisi: form.kisi_sayisi.value,
+    notlar: form.notlar.value
+  };
+  const btn = form.querySelector('button[type=submit]');
+  btn.textContent = 'Gönderiliyor...';
+  btn.disabled = true;
+  try {
+    const res = await fetch('/api/rezervasyon', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(data)
+    });
+    const json = await res.json();
+    if (json.basarili) {
+      document.getElementById('rezForm').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'flex';
+      document.getElementById('successText').textContent = json.mesaj;
+    }
+  } catch(err) {
+    btn.textContent = 'Rezervasyon Yap';
+    btn.disabled = false;
+    alert('Bir hata oluştu, lütfen tekrar deneyin.');
+  }
+}
+
+function yeniRezarvasyon() {
+  document.getElementById('rezForm').reset();
+  document.getElementById('rezForm').style.display = 'block';
+  document.getElementById('successMsg').style.display = 'none';
+}
+</script>
+{% endblock %}

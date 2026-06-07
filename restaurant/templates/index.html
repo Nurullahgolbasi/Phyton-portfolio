@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Sofra — Geleneksel Türk Mutfağı{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tagline">İSTANBUL'UN KALBİNDE</span>
+    <h1>Lezzetin<br /><em>Adresi</em></h1>
+    <p>1987'den beri nesilden nesile aktarılan tariflerle hazırlanan geleneksel Türk mutfağının en özel lezzetleri.</p>
+    <div class="hero-btns">
+      <a href="/menu" class="btn btn-primary">Menüyü İncele</a>
+      <a href="/rezervasyon" class="btn btn-outline">Masa Rezervasyonu</a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <span class="badge-year">1987</span>
+    <span class="badge-text">yılından<br/>beri</span>
+  </div>
+</section>
+
+<section class="features">
+  <div class="feature-card">
+    <div class="feature-icon">🌿</div>
+    <h3>Taze Malzeme</h3>
+    <p>Her gün tedarikçilerimizden gelen taze, mevsimlik malzemelerle hazırlanır.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">👨‍🍳</div>
+    <h3>Usta Aşçılar</h3>
+    <p>30 yıllık deneyime sahip şeflerimiz geleneksel tarifleri yaşatıyor.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🏺</div>
+    <h3>Otantik Lezzetler</h3>
+    <p>Anadolu'nun dört bir yanından derlenen özgün tarifler sofranızda.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">🌇</div>
+    <h3>Boğaz Manzarası</h3>
+    <p>İstanbul'un eşsiz siluetine karşı unutulmaz bir yemek deneyimi.</p>
+  </div>
+</section>
+
+<section class="highlight">
+  <div class="highlight-text">
+    <span class="section-label">ÖNE ÇIKANLAR</span>
+    <h2>Bu Haftanın<br/><em>Özel Lezzetleri</em></h2>
+    <p>Şefimizin bu hafta önerdiği özel tarifler ile damak tadınıza yeni bir soluk getirin.</p>
+    <a href="/menu" class="btn btn-primary">Tüm Menü</a>
+  </div>
+  <div class="highlight-cards">
+    <div class="dish-card">
+      <div class="dish-emoji">🍢</div>
+      <h4>Kuzu Şiş</h4>
+      <p>Marineli kuzu eti, pilav ve mezelerle</p>
+      <span class="dish-price">380 ₺</span>
+    </div>
+    <div class="dish-card featured">
+      <div class="dish-tag">Şef Önerisi</div>
+      <div class="dish-emoji">🥟</div>
+      <h4>El Yapımı Mantı</h4>
+      <p>Yoğurt ve domates sosu ile</p>
+      <span class="dish-price">195 ₺</span>
+    </div>
+    <div class="dish-card">
+      <div class="dish-emoji">🧀</div>
+      <h4>Künefe</h4>
+      <p>Sıcak kadayıf, peynir ve şerbet</p>
+      <span class="dish-price">165 ₺</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Rezervasyon Yapın</h2>
+  <p>Özel anlarınız için masanızı ayırtın. Sevdiklerinizle unutulmaz bir akşam yemeği sizi bekliyor.</p>
+  <a href="/rezervasyon" class="btn btn-light">Hemen Rezervasyon Yap</a>
+</section>
+
+{% endblock %}

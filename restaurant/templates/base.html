@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Sofra — Geleneksel Türk Mutfağı{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">SOFRA</a>
+    <ul class="nav-links">
+      <li><a href="/" class="{% if request.path == '/' %}active{% endif %}">Ana Sayfa</a></li>
+      <li><a href="/menu" class="{% if request.path == '/menu' %}active{% endif %}">Menü</a></li>
+      <li><a href="/rezervasyon" class="{% if request.path == '/rezervasyon' %}active{% endif %}">Rezervasyon</a></li>
+    </ul>
+    <button class="nav-toggle" onclick="toggleMenu()" aria-label="Menü aç/kapat">&#9776;</button>
+  </div>
+</nav>
+
+{% block content %}{% endblock %}
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h3>SOFRA</h3>
+      <p>1987'den beri geleneksel Türk mutfağının en seçkin lezzetlerini sunuyoruz.</p>
+    </div>
+    <div class="footer-col">
+      <h4>İletişim</h4>
+      <p>📍 Bağdat Caddesi No:142, Kadıköy, İstanbul</p>
+      <p>📞 (0216) 345 67 89</p>
+      <p>✉️ info@sofrarestoran.com</p>
+    </div>
+    <div class="footer-col">
+      <h4>Çalışma Saatleri</h4>
+      <p>Pazartesi – Cuma: 12:00 – 23:00</p>
+      <p>Cumartesi – Pazar: 11:00 – 00:00</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Sofra Restoran. Tüm hakları saklıdır.</p>
+  </div>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.querySelector('.nav-links').classList.toggle('open');
+}
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
